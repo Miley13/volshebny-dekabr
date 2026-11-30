@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Волшебный декабрь</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="snow" id="snow"></div>
+
+    <!-- Общая область дизайна для масштабирования -->
+   <div class="page-design" id="pageDesign">
+
+    <header class="hero">
+        <div class="hero-content">
+           <h1>Волшебный<br>декабрь</h1>
+        </div>
+    </header>
+
+    <main class="calendar-section">
+
+        
+
+        
+
+        <div class="calendar-grid" id="calendar">
+
+            <!-- Дни календаря создаются автоматически -->
+
+        </div>
+
+       
+
+    </main>
+
+    <footer>
+
+    <div class="magic-motto">
+        <span>✦</span>
+        <p>Пусть каждый день будет немного волшебным</p>
+        <span>✦</span>
+    </div>
+
+    <button id="musicButton" class="music-button">
+        ♫ Включить музыку
+    </button>
+<div class="volume-control">
+    <span>🔈</span>
+    <input
+        type="range"
+        id="volumeSlider"
+        min="0"
+        max="100"
+        value="35"
+    >
+    <span>🔊</span>
+</div>
+        </footer>
+
+    </div>
+    <!-- Конец общей области дизайна -->
+
+    <!-- Окошко с сюрпризом -->
+
+    
+
+ 
+<!-- Окошко с новогодней открыткой -->
+<div class="modal" id="dayModal">
+    <div class="modal-content postcard-window">
+
+        <div class="twinkle-lights" id="twinkleLights"></div>
+
+        <button class="close-button" id="closeModal">×</button>
+
+        <h2 class="postcard-date" id="modalNumber">
+            1 декабря
+        </h2>
+
+        <!-- Праздничное задание дня -->
+        <p class="postcard-wish" id="modalWish">
+            Самое время нарядить ёлку!
+        </p>
+
+        <!-- Фотография корги -->
+        <img
+            class="postcard-image"
+            id="modalDog"
+            src="images/corgi-1.png"
+            alt="Новогодняя открытка с корги"
+        >
+
+        <!-- Счётчик до Нового года -->
+        <p class="new-year-countdown">
+            До Нового года осталось
+            <span id="countdownDays">30 дней</span>
+        </p>
+
+    </div>
+</div>
+       
+
+
+<audio id="backgroundMusic" loop autoplay>
+    <source src="music.mp3?v=2" type="audio/mpeg">
+</audio>
+
+<script src="script.js"></script>
+
+</body>
+</html>

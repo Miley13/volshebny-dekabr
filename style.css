@@ -1,0 +1,2817 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+
+/* ОСНОВНЫЕ НАСТРОЙКИ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, 'Times New Roman', serif;
+    color: #f8edcf;
+    overflow-x: hidden;
+
+    background:
+        linear-gradient(
+            rgba(4, 25, 18, 0.15),
+            rgba(4, 25, 18, 0.25)
+        ),
+        url("images/christmas-room-new.jpg");
+
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* ПАДАЮЩИЙ СНЕГ */
+
+/* СЛОЙ СО СНЕЖИНКАМИ */
+
+.snow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+    overflow: hidden;
+}
+
+/* СНЕЖИНКИ */
+
+.snowflake {
+    position: absolute;
+    top: -30px;
+    color: #fffdf4;
+    opacity: 0.9;
+    text-shadow: 0 0 5px white;
+    pointer-events: none;
+    animation-name: snowfall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+/* ДВИЖЕНИЕ СНЕГА */
+
+@keyframes snowfall {
+    0% {
+        transform: translateY(-30px) rotate(0deg);
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* ВЕРХНЯЯ ЧАСТЬ КАЛЕНДАРЯ */
+
+.hero {
+    min-height: 230px;
+    padding: 25px 20px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    background: transparent;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 20px;
+    background: rgba(5, 28, 21, 0.35);
+    border-radius: 15px;
+}
+
+.subtitle {
+    color: #e3c47e;
+    font-size: 17px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    color: #f6e8c4;
+    font-size: clamp(38px, 7vw, 70px);
+    font-weight: normal;
+    text-shadow: 0 4px 25px rgba(0, 0, 0, 0.5);
+}
+
+.hero-dog {
+    font-size: 105px;
+    margin: 12px 0;
+    filter: drop-shadow(0 8px 15px rgba(0, 0, 0, 0.4));
+}
+
+.hero-description {
+    color: #e6d5ad;
+    font-size: 19px;
+    font-style: italic;
+}
+
+/* КАЛЕНДАРЬ */
+
+.calendar-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 25px 55px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    color: #d9b96e;
+}
+
+.section-heading h2 {
+    font-size: 30px;
+    font-weight: normal;
+    text-align: center;
+}
+
+.section-heading span {
+    font-size: 25px;
+}
+
+.calendar-hint {
+    text-align: center;
+    color: #d9c9a5;
+    margin: 14px 0 35px;
+    font-style: italic;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Окошки с числами */
+.day-card {
+    width: 100%;
+    justify-self: center;
+}
+
+/* Окошки дней недели */
+.weekday {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+
+
+.day-card:hover {
+    transform: translateY(-6px) scale(1.035);
+    box-shadow: 0 10px 25px rgba(219, 183, 105, 0.35);
+}
+
+.day-number {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 38px;
+    font-weight: normal;
+    color: #244331;
+    line-height: 1;
+    z-index: 2;
+}
+
+.day-decoration {
+    color: #a77d34;
+    font-size: 17px;
+    margin-top: 5px;
+}
+
+.day-card::after {
+    content: "✦";
+    position: absolute;
+    top: 7px;
+    right: 10px;
+    color: #b18b46;
+    font-size: 13px;
+}
+
+/* НИЖНЯЯ НАДПИСЬ */
+
+.bottom-note {
+    text-align: center;
+    color: #e4c77e;
+    font-size: 19px;
+    margin-top: 40px;
+    font-style: italic;
+}
+
+/* ПОДВАЛ И МУЗЫКА */
+
+footer {
+    text-align: center;
+    padding: 25px 15px 35px;
+    color: #d9c9a5;
+}
+
+footer p {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.music-button,
+.back-button {
+    border: 1px solid #d9b96e;
+    border-radius: 30px;
+    padding: 12px 25px;
+    color: #f5e6c2;
+    background: #174431;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.music-button:hover,
+.back-button:hover {
+    background: #286344;
+}
+
+/* ОКНО С СЮРПРИЗОМ */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: rgba(0, 0, 0, 0.78);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    padding: 35px 25px;
+    text-align: center;
+    border: 2px solid #d4b46d;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #f6ebd0, #dfcca4);
+    color: #244332;
+    box-shadow: 0 15px 60px rgba(0, 0, 0, 0.5);
+}
+
+.close-button {
+    position: absolute;
+    top: 8px;
+    right: 15px;
+    border: none;
+    background: none;
+    color: #34513d;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+.modal-number {
+    color: #99722f;
+    font-size: 17px;
+    letter-spacing: 2px;
+}
+
+.modal-dog {
+    font-size: 85px;
+    margin: 12px 0;
+}
+
+.modal-content h2 {
+    font-size: 29px;
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+#modalWish {
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.modal-navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 25px 0 18px;
+}
+
+.modal-navigation button {
+    padding: 10px 16px;
+    border: 1px solid #9b7a3c;
+    border-radius: 20px;
+    background: transparent;
+    color: #34513d;
+    font-family: Georgia, serif;
+    cursor: pointer;
+}
+
+.modal-navigation button:hover {
+    background: #e8d9b7;
+}
+
+.back-button {
+    background: #174431;
+}
+
+/* МОБИЛЬНАЯ ВЕРСИЯ */
+
+@media (max-width: 650px) {
+    .hero {
+        min-height: 320px;
+    }
+
+    .subtitle {
+        font-size: 12px;
+        letter-spacing: 3px;
+    }
+
+    .hero-dog {
+        font-size: 75px;
+    }
+
+    .hero-description {
+        font-size: 16px;
+    }
+
+    .calendar-section {
+        padding: 15px 12px 40px;
+    }
+
+    .calendar-grid {
+        gap: 7px;
+    }
+
+    .day-card {
+        min-height: 75px;
+        border-radius: 7px;
+    }
+
+    .day-number {
+        font-size: 25px;
+    }
+
+    .day-decoration {
+        font-size: 12px;
+    }
+
+    .section-heading h2 {
+        font-size: 23px;
+    }
+
+    .calendar-hint {
+        font-size: 14px;
+    }
+}
+/* НОВАЯ КОМПАКТНАЯ СЕТКА КАЛЕНДАРЯ */
+
+.hero {
+    min-height: 230px;
+    padding: 25px 20px 12px;
+}
+
+.hero-dog {
+    display: none;
+}
+
+.hero h1 {
+    font-size: clamp(34px, 5vw, 58px);
+}
+
+.hero-description {
+    margin-top: 10px;
+    font-size: 17px;
+}
+
+.calendar-section {
+    max-width: 1050px;
+    padding: 5px 20px 20px;
+}
+
+.section-heading h2 {
+    font-size: 26px;
+}
+
+.calendar-hint {
+    margin: 8px 0 18px;
+}
+
+.calendar-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.weekday {
+    color: #e6c77d;
+    text-align: center;
+    font-size: 16px;
+    padding: 5px 0;
+    letter-spacing: 2px;
+}
+
+.day-card {
+    min-height: 68px;
+    border: 1px solid #c7a45e;
+    border-radius: 9px;
+}
+
+.day-number {
+    font-size: 28px;
+}
+
+.day-decoration {
+    font-size: 13px;
+}
+
+.empty-day {
+    min-height: 68px;
+}
+
+.bottom-note {
+    margin-top: 18px;
+    font-size: 16px;
+}
+
+footer {
+    padding: 12px 15px 18px;
+}
+
+footer p {
+    margin-top: 8px;
+}
+
+/* Дополнительная настройка для небольших экранов */
+
+@media (max-width: 650px) {
+    .hero {
+        min-height: 190px;
+        padding: 20px 10px;
+    }
+
+    .calendar-grid {
+        gap: 5px;
+    }
+
+    .day-card,
+    .empty-day {
+        min-height: 58px;
+    }
+
+    .day-number {
+        font-size: 22px;
+    }
+
+    .weekday {
+        font-size: 12px;
+        letter-spacing: 0;
+    }
+}
+/* Названия дней недели в золотых рамках */
+
+.weekday {
+    color: #e8ca86;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    letter-spacing: 2px;
+    padding: 10px 3px;
+    border: 1px solid rgba(211, 177, 108, 0.65);
+    border-radius: 8px;
+    background: linear-gradient(145deg, #174332, #0d2b20);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Праздничные окошки с датами */
+
+.day-card {
+    min-height: 82px;
+    position: relative;
+    overflow: hidden;
+    border: 1.5px solid #c5a05a;
+    border-radius: 11px;
+    background: linear-gradient(
+        145deg,
+        #f7edcf,
+        #dfc99d
+    );
+    color: #254735;
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.25),
+        inset 0 0 0 3px rgba(255, 255, 255, 0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Золотая цифра */
+
+.day-number {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    color: #254735;
+}
+
+/* Снежинки внутри окошек */
+
+.day-decoration {
+    font-size: 15px;
+    color: #b18a45;
+    letter-spacing: 2px;
+}
+
+/* Золотая звёздочка в углу */
+
+.day-card::after {
+    content: "✦";
+    position: absolute;
+    top: 6px;
+    right: 9px;
+    color: #bd944a;
+    font-size: 14px;
+}
+
+/* Красивое выделение при наведении */
+
+.day-card:hover {
+    transform: translateY(-5px);
+    box-shadow:
+        0 9px 22px rgba(210, 176, 104, 0.3),
+        inset 0 0 0 3px rgba(255, 255, 255, 0.3);
+}
+
+/* Пустые места календаря */
+
+.empty-day {
+    min-height: 82px;
+}
+
+/* Снег на переднем плане */
+
+.snowflake {
+    color: #fff9e8;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+    pointer-events: none;
+}
+/* РОЖДЕСТВЕНСКИЕ ОКОШКИ */
+
+/* РОЖДЕСТВЕНСКИЕ ОКОШКИ */
+
+.day-card {
+    min-height: 82px;
+    aspect-ratio: 1.45 / 1;
+    width: 100%;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid #c9a45e;
+    border-radius: 9px;
+    background: linear-gradient(145deg, #f8efd9, #e5d2ad);
+    color: #244331;
+    box-shadow: 0 5px 14px rgba(0,0,0,.25),
+                inset 0 0 0 3px rgba(255,255,255,.25);
+    transition: transform .3s, box-shadow .3s;
+}
+
+.day-number {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: #244331;
+    line-height: 1;
+    z-index: 2;
+}
+
+.day-decoration {
+    display: none;
+}
+
+/* Снежинки в углах рамки */
+.day-card::before,
+.day-card::after {
+    content: "❄";
+    position: absolute;
+    font-size: 12px;
+    color: #ae8744;
+    z-index: 3;
+}
+
+.day-card::before {
+    top: 4px;
+    left: 6px;
+}
+
+.day-card::after {
+    bottom: 4px;
+    right: 6px;
+}
+
+.day-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(210,176,104,.4);
+}
+
+.empty-day {
+    min-height: 82px;
+}
+
+.weekday {
+    color: #f2d58e;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 8px 0;
+    border: 1px solid #c9a45e;
+    border-radius: 8px;
+    background: rgba(20, 55, 38, 0.85);
+}
+
+@media(max-width:650px) {
+    .day-card,
+    .empty-day {
+        min-height: 58px;
+    }
+
+    .day-number {
+        font-size: 25px;
+    }
+
+    .day-card::before,
+    .day-card::after {
+        font-size: 9px;
+    }
+
+    .weekday {
+        font-size: 12px;
+        letter-spacing: 0;
+        padding: 6px 0;
+    }
+}
+/* КРУПНЫЕ ЧИСЛА */
+
+.day-number {
+    font-family: Georgia, serif;
+    font-size: 43px;
+    font-weight: 700;
+    color: #244331;
+    line-height: 1;
+    z-index: 2;
+}
+
+/* УБИРАЕМ ПРЕЖНИЙ ДЕКОР */
+
+.day-decoration {
+    display: none;
+}
+
+/* СНЕЖИНКИ В ЧЕТЫРЁХ УГЛАХ */
+
+.day-card::before {
+    content: "❄";
+    position: absolute;
+    top: 5px;
+    left: 7px;
+    font-size: 13px;
+    color: #ae8744;
+}
+
+.day-card::after {
+    content: "❄";
+    position: absolute;
+    bottom: 5px;
+    right: 7px;
+    top: auto;
+    font-size: 13px;
+    color: #ae8744;
+}
+
+/* НАВЕДЕНИЕ МЫШКИ */
+
+.day-card:hover {
+    transform: translateY(-5px);
+    box-shadow:
+        0 9px 22px rgba(210, 176, 104, 0.4),
+        inset 0 0 0 3px rgba(255, 255, 255, 0.4);
+}
+
+/* ПУСТЫЕ ЯЧЕЙКИ */
+
+.empty-day {
+    min-height: 105px;
+}
+
+/* МОБИЛЬНАЯ ВЕРСИЯ */
+
+@media (max-width: 650px) {
+    .day-card,
+    .empty-day {
+        min-height: 65px;
+    }
+
+    .day-number {
+        font-size: 27px;
+    }
+
+    .day-card::before,
+    .day-card::after {
+        font-size: 9px;
+        top: 3px;
+        bottom: auto;
+    }
+
+    .day-card::after {
+        bottom: 3px;
+        top: auto;
+    }
+}
+/* Четыре снежинки по углам окошка */
+.day-card::before {
+    content: "❄";
+    position: absolute;
+    top: 4px;
+    left: 6px;
+    font-size: 17px;
+    color: #ae8744;
+}
+
+.day-card::after {
+    content: "❄";
+    position: absolute;
+    bottom: 4px;
+    right: 6px;
+    font-size: 17px;
+    color: #ae8744;
+}
+
+/* Ещё две снежинки */
+.day-card {
+    background-image:
+        radial-gradient(circle, #ae8744 1px, transparent 2px);
+    background-repeat: no-repeat;
+    background-position:
+        right 7px top 7px,
+        left 7px bottom 7px;
+        background: linear-gradient(145deg, #f8efd9, #e5d2ad);
+color: #244331;
+}
+/* ВОЗВРАЩАЕМ КОМПАКТНЫЙ РАЗМЕР КАЛЕНДАРЯ */
+
+.calendar-grid {
+    gap: 6px;
+    align-items: stretch;
+}
+
+/* Окошки с датами */
+.day-card {
+    height: 68px;
+    min-height: 68px;
+    aspect-ratio: auto;
+    width: 92%;
+    justify-self: center;
+    box-sizing: border-box;
+}
+
+/* Пустые места в календаре */
+.empty-day {
+    height: 68px;
+    min-height: 68px;
+}
+
+/* Дни недели */
+.weekday {
+    padding: 5px 0;
+}
+
+/* Снежинки */
+.day-card::before,
+.day-card::after {
+    font-size: 17px;
+}
+
+@media(max-width:650px) {
+    .day-card,
+    .empty-day {
+        height: 58px;
+        min-height: 58px;
+    }
+
+    .day-card::before,
+    .day-card::after {
+        font-size: 12px;
+    }
+}
+/* Немного опускаем календарь */
+.calendar-section {
+    padding-top: 50px;
+}
+/* Праздничный шрифт дат */
+.day-card .day-number {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 38px;
+    font-weight: 400 !important;
+    font-variant-numeric: lining-nums tabular-nums;
+    line-height: 1.15;
+    letter-spacing: 1px;
+    color: #244331 !important;
+    text-shadow: none !important;
+    -webkit-text-stroke: 0 !important;
+}
+/* Немного расширяем календарь */
+.calendar-section {
+    max-width: min(1120px, calc(100vw - 40px));
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Делаем окошки с датами шире */
+.day-card {
+    width: 100%;
+}
+/* НАРЯДНЫЕ РОЖДЕСТВЕНСКИЕ ОКОШКИ */
+
+.day-card {
+    border: 1.5px solid #bd9651;
+    border-radius: 11px;
+
+    background:
+        linear-gradient(#b58a42, #b58a42) left 7px top 7px / 15px 1px no-repeat,
+        linear-gradient(#b58a42, #b58a42) left 7px top 7px / 1px 15px no-repeat,
+
+        linear-gradient(#b58a42, #b58a42) right 7px top 7px / 15px 1px no-repeat,
+        linear-gradient(#b58a42, #b58a42) right 7px top 7px / 1px 15px no-repeat,
+
+        linear-gradient(#b58a42, #b58a42) left 7px bottom 7px / 15px 1px no-repeat,
+        linear-gradient(#b58a42, #b58a42) left 7px bottom 7px / 1px 15px no-repeat,
+
+        linear-gradient(#b58a42, #b58a42) right 7px bottom 7px / 15px 1px no-repeat,
+        linear-gradient(#b58a42, #b58a42) right 7px bottom 7px / 1px 15px no-repeat,
+
+        linear-gradient(145deg, #fff8e8, #e8d5b2);
+
+    box-shadow:
+        inset 0 0 0 3px rgba(255,255,255,.45),
+        inset 0 0 0 5px rgba(184,137,58,.22),
+        0 4px 12px rgba(0,0,0,.22);
+}
+
+.day-card:hover {
+    box-shadow:
+        inset 0 0 0 3px rgba(255,255,255,.5),
+        inset 0 0 0 5px rgba(184,137,58,.3),
+        0 8px 18px rgba(210,176,104,.4);
+}
+/* Две дополнительные снежинки */
+.corner-snow {
+    position: absolute;
+    font-size: 14px;
+    line-height: 1;
+    color: #ae8744;
+    text-shadow: 0 0 4px rgba(255, 231, 174, 0.8);
+    pointer-events: none;
+    z-index: 3;
+}
+
+.corner-snow.top-right {
+    top: 5px;
+    right: 7px;
+}
+
+.corner-snow.bottom-left {
+    bottom: 5px;
+    left: 7px;
+}
+/* Ровные, тонкие цифры */
+.day-card .day-number {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size:36px;
+    font-weight: 400 !important;
+    font-variant-numeric: lining-nums tabular-nums;
+    font-feature-settings: "lnum" 1, "tnum" 1;
+    line-height: 1;
+    color: #244331 !important;
+    text-shadow: none !important;
+    -webkit-text-stroke: 0 !important;
+}
+/* Убираем внутренние уголки, сохраняя фон */
+.day-card {
+    background: linear-gradient(145deg, #fff8e8, #e8d5b2) !important;
+}
+/* Убираем надпись под календарём */
+.bottom-note {
+    display: none !important;
+}
+/* Увеличиваем высоту окошек дней недели */
+.weekday {
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+@media(max-width:650px) {
+    .weekday {
+        padding-top: 7px;
+        padding-bottom: 7px;
+    }
+}
+/* Более золотистая и выразительная рамка дат */
+.day-card {
+    border: 2.5px solid #c99a3b !important;
+    box-shadow:
+        0 0 0 1px rgba(255, 221, 145, 0.45),
+        0 4px 12px rgba(0, 0, 0, 0.22),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+}
+/* Более крупные и жирные дни недели */
+.weekday {
+    font-size: 30px !important;
+    font-weight: 700 !important;
+    letter-spacing: 2px;
+}
+
+@media(max-width:650px) {
+    .weekday {
+        font-size: 14px !important;
+        font-weight: 700 !important;
+    }
+}
+/* ПРАЗДНИЧНЫЕ РАМКИ ДНЕЙ НЕДЕЛИ */
+
+.weekday {
+    position: relative;
+    overflow: hidden;
+    box-sizing: border-box;
+
+    border: 3px double #d6aa50 !important;
+    border-radius: 10px;
+
+    box-shadow:
+        inset 0 0 0 2px rgba(255, 224, 153, 0.18),
+        0 3px 9px rgba(0, 0, 0, 0.3);
+
+    padding: 16px 5px 8px !important;
+    background: linear-gradient(
+        145deg,
+        rgba(28, 75, 50, 0.97),
+        rgba(12, 45, 32, 0.97)
+    ) !important;
+}
+
+
+
+/* Внутренний декоративный контур */
+.weekday::after {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1px dashed rgba(225, 190, 112, 0.65);
+    border-radius: 6px;
+    pointer-events: none;
+}
+
+@media(max-width:650px) {
+    .weekday {
+        padding: 13px 3px 6px !important;
+    }
+}
+/* РОЖДЕСТВО — 25 ДЕКАБРЯ */
+.day-card.christmas-day {
+    border: 3px double #a93632 !important;
+    background: linear-gradient(
+        145deg,
+        #fff4e5,
+        #efd5bd
+    ) !important;
+
+    box-shadow:
+        0 0 0 2px rgba(180, 55, 47, 0.25),
+        0 0 15px rgba(218, 164, 88, 0.65),
+        inset 0 0 12px rgba(185, 80, 57, 0.15);
+}
+
+/* НОВЫЙ ГОД — 31 ДЕКАБРЯ */
+.day-card.new-year-day {
+    border: 3px double #d5a638 !important;
+    background: linear-gradient(
+        145deg,
+        #fff6d9,
+        #e9d6a1
+    ) !important;
+
+    box-shadow:
+        0 0 0 2px rgba(213, 166, 56, 0.35),
+        0 0 19px rgba(255, 213, 105, 0.75),
+        inset 0 0 12px rgba(191, 145, 47, 0.2);
+}
+
+/* Праздничные цифры */
+.day-card.christmas-day .day-number {
+    color: #9b302d !important;
+}
+
+.day-card.new-year-day .day-number {
+    color: #8b671e !important;
+}
+/* ЁЛОЧНЫЕ ИГРУШКИ В ПРАЗДНИЧНЫХ ОКОШКАХ */
+
+.holiday-bauble {
+    position: absolute;
+    top: 22px;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    z-index: 2;
+    box-shadow:
+        inset -2px -2px 4px rgba(0,0,0,.2),
+        inset 2px 2px 4px rgba(255,255,255,.7),
+        0 0 7px rgba(255,220,130,.5);
+}
+
+/* Подвеска */
+.holiday-bauble::before {
+    content: "";
+    position: absolute;
+    width: 1px;
+    height: 15px;
+    background: #c69b48;
+    top: -15px;
+    left: 6px;
+}
+
+/* Золотая шапочка шара */
+.holiday-bauble::after {
+    content: "";
+    position: absolute;
+    width: 5px;
+    height: 3px;
+    background: #d5ad5c;
+    top: -2px;
+    left: 4px;
+    border-radius: 2px 2px 0 0;
+}
+
+.bauble-red {
+    left: 19px;
+    background: radial-gradient(circle at 30% 25%, #ffb4a4, #b6292c 70%);
+}
+
+.bauble-gold {
+    right: 19px;
+    background: radial-gradient(circle at 30% 25%, #fff0a5, #c18b22 70%);
+}
+
+.bauble-green {
+    left: 19px;
+    background: radial-gradient(circle at 30% 25%, #a8d5a5, #17613a 70%);
+}
+
+/* На небольших экранах */
+@media(max-width:650px) {
+    .holiday-bauble {
+        width: 9px;
+        height: 9px;
+        top: 17px;
+    }
+
+    .bauble-red,
+    .bauble-green {
+        left: 11px;
+    }
+
+    .bauble-gold {
+        right: 11px;
+    }
+}
+/* НАРЯДНЫЕ СТЕКЛЯННЫЕ ЁЛОЧНЫЕ ШАРЫ */
+
+.holiday-bauble {
+    position: absolute;
+    top: 22px;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    border: 1px solid #e2bd69;
+    z-index: 4;
+
+    box-shadow:
+        inset -3px -3px 5px rgba(0,0,0,.3),
+        inset 2px 2px 5px rgba(255,255,255,.65),
+        0 2px 5px rgba(0,0,0,.25),
+        0 0 7px rgba(255,215,130,.5);
+}
+
+/* Золотая подвеска */
+.holiday-bauble::before {
+    content: "";
+    position: absolute;
+    width: 1px;
+    height: 14px;
+    background: linear-gradient(#fce9a5, #b68a35);
+    top: -14px;
+    left: 8px;
+}
+
+/* Золотистый колпачок */
+.holiday-bauble::after {
+    content: "";
+    position: absolute;
+    width: 8px;
+    height: 4px;
+    background: linear-gradient(90deg, #9d7328, #ffe49a, #ad812f);
+    top: -3px;
+    left: 5px;
+    border-radius: 3px 3px 0 0;
+}
+
+/* Рубиновый шар с золотым узором */
+.bauble-red {
+    left: 19px;
+    background:
+        radial-gradient(circle at 50% 50%,
+            transparent 0 42%,
+            #f8d982 44% 48%,
+            transparent 51%),
+        radial-gradient(circle at 28% 22%,
+            #fff 0 1.5px,
+            transparent 4px),
+        radial-gradient(circle at 32% 25%,
+            #ffb8a6,
+            #c83235 55%,
+            #73151b 100%);
+}
+
+/* Золотой шар */
+.bauble-gold {
+    right: 19px;
+    background:
+        radial-gradient(circle at 50% 50%,
+            transparent 0 42%,
+            #fff0b2 44% 48%,
+            transparent 51%),
+        radial-gradient(circle at 28% 22%,
+            #fff 0 1.5px,
+            transparent 4px),
+        radial-gradient(circle at 32% 25%,
+            #fff4b9,
+            #d9a638 55%,
+            #936019 100%);
+}
+
+/* Изумрудный шар */
+.bauble-green {
+    left: 19px;
+    background:
+        radial-gradient(circle at 50% 50%,
+            transparent 0 42%,
+            #e6cb82 44% 48%,
+            transparent 51%),
+        radial-gradient(circle at 28% 22%,
+            #fff 0 1.5px,
+            transparent 4px),
+        radial-gradient(circle at 32% 25%,
+            #b8e2b4,
+            #207348 55%,
+            #0b3526 100%);
+}
+
+/* Мобильная версия */
+@media(max-width:650px) {
+    .holiday-bauble {
+        width: 13px;
+        height: 13px;
+        top: 17px;
+    }
+
+    .bauble-red,
+    .bauble-green {
+        left: 11px;
+    }
+
+    .bauble-gold {
+        right: 11px;
+    }
+
+    .holiday-bauble::before {
+        left: 5px;
+    }
+
+    .holiday-bauble::after {
+        left: 3px;
+    }
+}
+/* Возвращаем первоначальный шрифт цифр */
+.day-card .day-number {
+    font-family: Georgia, 'Times New Roman', serif !important;
+    font-size: 38px;
+    font-weight: 400 !important;
+    font-variant-numeric: lining-nums;
+    line-height: 1;
+    letter-spacing: 0;
+    color: #244331 !important;
+    text-shadow: none !important;
+    -webkit-text-stroke: 0 !important;
+}
+/* Возвращаем классический шрифт дням недели */
+.weekday {
+    font-family: Georgia, 'Times New Roman', serif !important;
+    font-weight: 700 !important;
+    font-size: 20px;
+}
+/* ПРАЗДНИЧНЫЙ ДЕВИЗ */
+.magic-motto {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 12px auto 18px;
+    padding: 10px 20px;
+    max-width: 850px;
+    border-top: 1px solid #c9a45e;
+    border-bottom: 1px solid #c9a45e;
+    color: #f5dfad;
+}
+
+.magic-motto p {
+    margin: 0;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 19px;
+    font-style: italic;
+    text-align: center;
+    letter-spacing: 0.5px;
+    text-shadow: 0 1px 5px rgba(0,0,0,.4);
+}
+
+.magic-motto span {
+    color: #eac36f;
+    font-size: 23px;
+    text-shadow: 0 0 7px rgba(255,214,120,.5);
+}
+
+@media(max-width:650px) {
+    .magic-motto {
+        gap: 8px;
+        padding: 8px 5px;
+    }
+
+    .magic-motto p {
+        font-size: 15px;
+    }
+
+    .magic-motto span {
+        font-size: 18px;
+    }
+}
+/* Увеличиваем надпись над календарём */
+.calendar-hint {
+    font-size: 20px !important;
+}
+
+@media(max-width:650px) {
+    .calendar-hint {
+        font-size: 16px !important;
+    }
+}
+/* Уменьшаем расстояние между календарём и надписью */
+.calendar-section {
+    padding-bottom: 5px !important;
+}
+
+.magic-motto {
+    margin-top: 4px !important;
+}
+/* Заголовок календаря */
+.section-heading h2 {
+    font-size: 34px !important;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: normal;
+    letter-spacing: 1px;
+}
+
+@media(max-width:650px) {
+    .section-heading h2 {
+        font-size: 25px !important;
+    }
+}
+/* Расстояние между заголовком и календарём */
+.calendar-grid {
+    margin-top: 15px !important;
+}
+/* ПУСТЫЕ СНЕЖНЫЕ ОКОШКИ */
+
+.empty-day {
+    min-height: 68px;
+    height: 68px;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1.5px solid rgba(201, 164, 94, 0.65);
+    border-radius: 9px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(248, 239, 217, 0.20),
+        rgba(229, 210, 173, 0.12)
+    );
+
+    box-shadow:
+        inset 0 0 0 2px rgba(255, 255, 255, 0.12);
+}
+
+/* Большая снежинка по центру */
+.empty-day::before {
+    content: "❄";
+    font-size: 50px;
+    color: #e2c47e;
+    text-shadow:
+        0 0 5px rgba(255, 232, 174, 0.7),
+        0 0 12px rgba(255, 215, 120, 0.35);
+    opacity: 0.9;
+}
+
+@media(max-width:650px) {
+    .empty-day {
+        height: 58px;
+        min-height: 58px;
+    }
+
+    .empty-day::before {
+        font-size: 22px;
+    }
+}
+/* ЗОЛОТОЙ ПРАЗДНИЧНЫЙ ЗАГОЛОВОК */
+
+.hero h1 {
+    font-family: 'Playfair Display', Georgia, serif !important;
+    font-size: clamp(44px, 5.8vw, 68px) !important;
+    font-weight: 400 !important;
+    font-style: italic !important;
+    line-height: 1;
+    letter-spacing: 1px;
+
+    background: linear-gradient(
+        180deg,
+        #fff3c9 0%,
+        #e8ca7d 45%,
+        #bd9140 100%
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    text-shadow: 0 2px 8px rgba(212, 169, 83, 0.25);
+}
+
+@media(max-width:650px) {
+    .hero h1 {
+        font-size: clamp(38px, 10vw, 52px) !important;
+    }
+}
+/* Шрифт заголовка как у цифр календаря */
+.hero h1 {
+    font-family: Georgia, 'Times New Roman', serif !important;
+    font-weight: 400 !important;
+    font-style: italic !important;
+}
+/* Увеличиваем главный заголовок */
+.hero h1 {
+    font-family: Georgia, 'Times New Roman', serif !important;
+    font-size: clamp(54px, 7vw, 80px) !important;
+    font-weight: 400 !important;
+    font-style: italic !important;
+    line-height: 1;
+    letter-spacing: 1px;
+}
+
+@media(max-width:650px) {
+    .hero h1 {
+        font-size: clamp(42px, 11vw, 58px) !important;
+    }
+}
+/* ЗОЛОТЫЕ РОЖДЕСТВЕНСКИЕ РАЗДЕЛИТЕЛИ */
+
+.title-ornament {
+    width: 85%;
+    max-width: 480px;
+    height: 20px;
+    margin: 5px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.title-ornament::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 1.5px;
+    background: linear-gradient(
+        to right,
+        transparent,
+        #b58b40 15%,
+        #f5d88e 40%,
+        transparent 46%,
+        transparent 54%,
+        #f5d88e 60%,
+        #b58b40 85%,
+        transparent
+    );
+}
+
+.title-ornament span {
+    position: relative;
+    z-index: 2;
+    padding: 0 9px;
+    background: transparent;
+    color: #f0cd78;
+    font-size: 21px;
+    line-height: 1;
+    text-shadow:
+        0 0 5px rgba(255, 220, 130, .8),
+        0 0 12px rgba(255, 190, 70, .5);
+}
+
+/* Отступы заголовка */
+.hero h1 {
+    margin: 5px 0 !important;
+}
+
+.hero-description {
+    margin-top: 7px !important;
+    margin-bottom: 5px !important;
+}
+/* Сокращаем расстояние между шапкой и календарём */
+.hero {
+    min-height: auto !important;
+    padding-top: 0px !important;
+    padding-bottom: 0 !important;
+}
+
+.calendar-section {
+    padding-top: 0 !important;
+}
+
+.section-heading {
+    margin-top: -25px !important;
+}
+
+/* Убираем лишний нижний отступ верхней фразы */
+.hero-description {
+    margin-bottom: 0 !important;
+}
+/* Праздничный рукописный заголовок */
+.hero h1 {
+    font-family: 'Great Vibes', cursive !important;
+    font-weight: 400 !important;
+    font-size: 140px !important;
+    line-height: 1.0 !important;
+}
+/* Опускаем заголовок и календарь */
+.hero {
+    padding-top: 0px !important;
+}
+
+.calendar-section {
+    padding-top: 0px !important;
+}
+/* Двигаем заголовок по горизонтали */
+.hero h1 {
+    transform: translateX(-20px);
+}
+/* Убираем рамку вокруг заголовка */
+.hero-content {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+/* Исправляем размещение заголовка */
+.hero-content {
+    width: 100% !important;
+    max-width: 1100px !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    overflow: visible !important;
+}
+
+.hero h1 {
+    font-family: 'Great Vibes', cursive !important;
+    font-size: 140px !important;
+    font-weight: 500 !important;
+    line-height: 1.0 !important;
+    letter-spacing: 0 !important;
+    text-align: center !important;
+    transform: translateX(0) !important;
+    width: 100% !important;
+    overflow: visible !important;
+    white-space: normal !important;
+}
+
+/* =====================================
+   НОВОГОДНЯЯ ОТКРЫТКА — 1 ДЕКАБРЯ
+===================================== */
+
+.postcard-window {
+    position: relative;
+    width: fit-content;
+    max-width: 90vw;
+    max-height: 90vh;
+    padding: 20px !important;
+    text-align: center;
+    background: #123b2d !important;
+    border: 3px solid #d7b46a !important;
+    border-radius: 22px !important;
+    box-shadow: 0 0 35px rgba(0, 0, 0, 0.5);
+    overflow-y: auto;
+}
+
+/* Дата */
+.postcard-date {
+    font-family: 'Great Vibes', cursive !important;
+    font-size: 64px !important;
+    font-weight: 400 !important;
+    color: #f5d58a !important;
+    margin: 0 0 15px !important;
+    line-height: 1.2 !important;
+}
+
+/* Открытка */
+.postcard-image {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 60vh;
+    object-fit: contain;
+    margin: 15px auto;
+    border-radius: 10px;
+}
+
+/* Счётчик до Нового года */
+.new-year-countdown {
+    font-family: 'Great Vibes', cursive;
+    font-size: 42px;
+    color: #f5d58a;
+    margin: 18px 0 0;
+}
+
+.new-year-countdown span {
+    display: block;
+    font-size: 42px;
+    color: #fff0c2;
+}
+
+/* =====================================
+   МЕРЦАЮЩАЯ НОВОГОДНЯЯ ГИРЛЯНДА
+===================================== */
+
+.postcard-window {
+    position: relative;
+}
+
+
+/* Мягкое пульсирующее свечение */
+@keyframes garlandGlow {
+    0%, 100% {
+        opacity: 0.65;
+        filter: drop-shadow(0 0 2px #e8bd65);
+    }
+
+    50% {
+        opacity: 1;
+        filter: drop-shadow(0 0 7px #ffe6a0);
+    }
+}
+
+/* Мерцающие новогодние огоньки */
+
+.postcard-window {
+    overflow: hidden;
+}
+
+.twinkle-lights {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.twinkle-light {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #ffe9a6;
+    box-shadow:
+        0 0 5px 2px rgba(255, 220, 130, 0.6),
+        0 0 12px 4px rgba(255, 190, 70, 0.25);
+
+    animation: twinkle 2.5s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0.12;
+        transform: scale(0.65);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+
+
+/* Убираем старую гирлянду */
+
+.postcard-window::before {
+    display: none !important;
+}
+/* =====================================
+   ВОЛШЕБНЫЙ СНЕГОПАД НА ОТКРЫТКЕ
+===================================== */
+
+/* Делаем затемнение немного прозрачнее,
+   чтобы общий снег был виден и при открытии даты */
+
+.modal {
+    background: rgba(0, 0, 0, 0.48) !important;
+}
+
+/* Сама открытка */
+
+.postcard-window {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    border: 3px solid #e4c477 !important;
+    box-shadow:
+        0 0 18px rgba(244, 210, 135, 0.45),
+        0 0 45px rgba(244, 210, 135, 0.2),
+        0 15px 45px rgba(0, 0, 0, 0.5) !important;
+    animation: postcardGlow 4s ease-in-out infinite;
+}
+
+/* ВОЛШЕБНЫЙ СНЕГ ПОВЕРХ ОТКРЫТКИ */
+
+.postcard-window::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0.65;
+
+    background-image:
+        radial-gradient(circle, white 2px, transparent 3px),
+        radial-gradient(circle, #fff8df 3px, transparent 4px),
+        radial-gradient(circle, white 1px, transparent 2px),
+        radial-gradient(circle, #ffe6a6 2px, transparent 3px),
+        radial-gradient(circle, #ffffff 1px, transparent 2px);
+
+    background-size:
+        90px 100px,
+        140px 150px,
+        45px 55px,
+        115px 125px,
+        65px 75px;
+
+    animation: magicalSnow 8s linear infinite;
+}
+
+@keyframes magicalSnow {
+    0% {
+        background-position:
+            0 -100px,
+            30px -150px,
+            15px -80px,
+            60px -120px,
+            20px -60px;
+    }
+
+    100% {
+        background-position:
+            60px 500px,
+            -30px 450px,
+            40px 520px,
+            10px 480px,
+            80px 550px;
+    }
+}
+
+/* Кнопка закрытия поверх снега */
+
+.close-button {
+    z-index: 4 !important;
+}
+/* ОСТАВЛЯЕМ ТОЛЬКО ОБЩИЙ ПАДАЮЩИЙ СНЕГ */
+
+/* Убираем искусственные снежинки поверх открытки */
+.postcard-window::before {
+    content: none !important;
+    display: none !important;
+}
+
+/* Оставляем общий снег видимым за открытой открыткой */
+.modal {
+    background: rgba(0, 0, 0, 0.48) !important;
+}
+
+/* =====================================
+   ОФОРМЛЕНИЕ ТЕКСТА ОТКРЫТКИ
+===================================== */
+
+.postcard-wish {
+    display: block !important;
+    color: #f5d58a !important;
+    font-family: Georgia, serif !important;
+    font-size: 22px !important;
+    line-height: 1.5 !important;
+    text-align: center !important;
+    margin: 15px auto 20px !important;
+    position: relative;
+    z-index: 15;
+}
+
+/* Кнопка закрытия */
+
+.close-button {
+    width: 42px !important;
+    height: 42px !important;
+    border-radius: 50% !important;
+    background: #d7b46a !important;
+    color: #123b2d !important;
+    border: 2px solid #f5d58a !important;
+    font-size: 30px !important;
+    font-weight: bold !important;
+    line-height: 1 !important;
+    cursor: pointer;
+    z-index: 20 !important;
+}
+/* УБИРАЕМ НОМЕР ДНЯ ИЗ ОТКРЫТКИ */
+
+#modalNumber {
+    display: none !important;
+}
+
+/* НОВОГОДНЯЯ ФРАЗА */
+
+#dayModal #modalWish {
+    color: #f5d58a !important;
+    font-family: 'Great Vibes', cursive !important;
+    font-size: 58px !important;
+    line-height: 1.3 !important;
+    text-align: center !important;
+    margin: 20px auto 25px !important;
+}
+/* РЕГУЛЯТОР ГРОМКОСТИ */
+
+.volume-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 15px auto;
+    color: #f5d58a;
+}
+
+.volume-control input {
+    width: 160px;
+    accent-color: #d7b46a;
+    cursor: pointer;
+}
+
+/* =====================================
+   АДАПТАЦИЯ ДЛЯ ПЛАНШЕТОВ
+===================================== */
+
+@media (min-width: 651px) and (max-width: 1024px) {
+
+    .hero {
+        min-height: auto !important;
+        padding: 10px 15px !important;
+    }
+
+    .hero h1 {
+        font-size: clamp(85px, 12vw, 120px) !important;
+    }
+
+    .calendar-section {
+        width: 100%;
+        max-width: 900px !important;
+        padding: 10px 22px 15px !important;
+    }
+
+    .calendar-grid {
+        gap: 7px;
+    }
+
+    .day-card,
+    .empty-day {
+        width: 100%;
+        height: clamp(60px, 8vw, 78px);
+        min-height: 0;
+    }
+
+    .day-card .day-number {
+        font-size: clamp(27px, 4vw, 36px);
+    }
+
+    .weekday {
+        font-size: clamp(14px, 2vw, 18px) !important;
+        padding: 10px 2px !important;
+        letter-spacing: 0 !important;
+    }
+
+    .section-heading {
+        margin-top: 0 !important;
+    }
+
+    .postcard-window {
+        max-width: 85vw;
+        max-height: 90dvh;
+    }
+
+    .postcard-image {
+        max-height: 52dvh;
+    }
+}
+
+
+/* =====================================
+   АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ
+===================================== */
+
+@media (max-width: 650px) {
+
+    body {
+        min-height: 100vh;
+        background-attachment: scroll;
+        overflow-x: hidden;
+    }
+
+    /* Заголовок */
+
+    .hero {
+        min-height: auto !important;
+        padding: 12px 8px 5px !important;
+    }
+
+    .hero-content {
+        width: 100%;
+        padding: 5px !important;
+    }
+
+    .hero h1 {
+        font-size: clamp(55px, 16vw, 76px) !important;
+        line-height: 1.05 !important;
+        transform: none !important;
+    }
+
+    /* Календарь */
+
+    .calendar-section {
+        width: 100%;
+        max-width: 100% !important;
+        padding: 8px 10px 5px !important;
+    }
+
+    .section-heading {
+        margin-top: 0 !important;
+    }
+
+    .calendar-grid {
+        width: 100%;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 4px;
+        margin-top: 10px !important;
+    }
+
+    .weekday {
+        min-width: 0;
+        font-size: clamp(11px, 3.2vw, 15px) !important;
+        letter-spacing: 0 !important;
+        padding: 8px 1px !important;
+        border-width: 2px !important;
+    }
+
+    .day-card,
+    .empty-day {
+        width: 100%;
+        height: clamp(48px, 13vw, 65px);
+        min-height: 0;
+        border-radius: 7px;
+    }
+
+    .day-card {
+        padding: 0;
+    }
+
+    .day-card .day-number {
+        font-size: clamp(21px, 7vw, 30px);
+    }
+
+    .day-card::before,
+    .day-card::after {
+        font-size: 9px;
+    }
+
+    .holiday-bauble {
+        width: 10px;
+        height: 10px;
+        top: 15px;
+    }
+
+    .bauble-red,
+    .bauble-green {
+        left: 8px;
+    }
+
+    .bauble-gold {
+        right: 8px;
+    }
+
+    .empty-day::before {
+        font-size: 22px;
+    }
+
+    /* Нижняя надпись и музыка */
+
+    .magic-motto {
+        margin: 8px auto 12px !important;
+        padding: 8px 5px;
+        gap: 5px;
+    }
+
+    .magic-motto p {
+        font-size: 13px;
+    }
+
+    footer {
+        padding: 8px 10px 20px;
+    }
+
+    .music-button {
+        max-width: 100%;
+        font-size: 14px;
+        padding: 11px 20px;
+    }
+
+    .volume-control {
+        gap: 8px;
+        margin: 12px auto;
+    }
+
+    .volume-control input {
+        width: min(160px, 45vw);
+    }
+
+    /* Открытка */
+
+    .modal {
+        padding: 8px !important;
+    }
+
+    .postcard-window {
+        width: 100%;
+        max-width: 440px;
+        max-height: 92dvh;
+        padding: 48px 14px 18px !important;
+        border-radius: 16px !important;
+        overflow-y: auto;
+    }
+
+    #dayModal #modalWish {
+        font-size: clamp(32px, 9vw, 44px) !important;
+        line-height: 1.2 !important;
+        margin: 10px auto 15px !important;
+    }
+
+    .postcard-image {
+        width: auto;
+        max-width: 100%;
+        max-height: 48dvh;
+        height: auto;
+        margin: 10px auto;
+        object-fit: contain;
+    }
+
+    .new-year-countdown {
+        font-size: 30px !important;
+        margin-top: 12px;
+    }
+
+    .new-year-countdown span {
+        font-size: 34px !important;
+    }
+
+    .close-button {
+        top: 8px;
+        right: 8px;
+        width: 38px !important;
+        height: 38px !important;
+        font-size: 27px !important;
+    }
+}
+
+
+/* Убираем эффекты наведения на сенсорных экранах */
+
+@media (hover: none) {
+    .day-card:hover {
+        transform: none;
+    }
+}
+
+/* =====================================
+   GALAXY TAB — ПЛАНШЕТЫ
+===================================== */
+
+@media (min-width: 651px) and (max-width: 1024px) {
+
+    body {
+        min-height: 100svh;
+        background-attachment: scroll;
+    }
+
+    .hero {
+        min-height: auto !important;
+        padding: 5px 10px 0 !important;
+    }
+
+    .hero-content {
+        padding: 0 !important;
+    }
+
+    .hero h1 {
+        font-size: clamp(75px, 12vw, 100px) !important;
+        line-height: 0.95 !important;
+    }
+
+    .calendar-section {
+        max-width: 100% !important;
+        padding: 5px 18px 0 !important;
+    }
+
+    .section-heading {
+        margin-top: 0 !important;
+    }
+
+    .calendar-grid {
+        gap: 5px;
+        margin-top: 8px !important;
+    }
+
+    .weekday {
+        font-size: 17px !important;
+        padding: 8px 2px !important;
+    }
+
+    .day-card,
+    .empty-day {
+        height: 58px;
+        min-height: 58px;
+    }
+
+    .day-card .day-number {
+        font-size: 30px;
+    }
+
+    .empty-day::before {
+        font-size: 30px;
+    }
+
+    .magic-motto {
+        margin: 8px auto 10px !important;
+        padding: 7px 10px;
+    }
+
+    .magic-motto p {
+        font-size: 16px;
+    }
+
+    footer {
+        padding: 5px 10px 12px;
+    }
+
+    .volume-control {
+        margin: 8px auto;
+    }
+}
+
+/* =====================================
+   ОТКРЫТКИ — ПЛАНШЕТ И ТЕЛЕФОН
+===================================== */
+
+#dayModal {
+    padding: 12px !important;
+    overflow-y: auto !important;
+}
+
+#dayModal .postcard-window {
+    width: 100%;
+    max-width: 540px;
+    max-height: 94dvh !important;
+
+    /* Разрешаем прокрутку содержимого */
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+
+    padding: 48px 18px 20px !important;
+}
+
+#dayModal #modalWish {
+    font-size: clamp(34px, 6vw, 48px) !important;
+    line-height: 1.2 !important;
+    margin: 12px auto 16px !important;
+    overflow-wrap: anywhere;
+}
+
+#dayModal .postcard-image {
+    display: block;
+    max-width: 100%;
+    max-height: 48dvh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    margin: 10px auto;
+}
+
+#dayModal .new-year-countdown {
+    font-size: clamp(30px, 5vw, 38px) !important;
+    margin-top: 12px;
+}
+
+#dayModal .new-year-countdown span {
+    font-size: clamp(32px, 5vw, 42px) !important;
+}
+
+#dayModal #closeModal {
+    position: absolute;
+    top: 7px;
+    right: 8px;
+    z-index: 30 !important;
+}
+
+/* =====================================
+
+/* =====================================
+   ПЛАНШЕТ — АЛЬБОМНАЯ ОРИЕНТАЦИЯ
+   СБАЛАНСИРОВАННЫЙ ДИЗАЙН
+===================================== */
+
+@media (min-width: 651px) and (max-width: 1200px)
+       and (max-height: 850px) {
+
+    body {
+        min-height: 100svh;
+        background-attachment: scroll;
+    }
+
+    /* Заголовок */
+
+    .hero {
+        min-height: auto !important;
+        padding: 10px 10px 5px !important;
+    }
+
+    .hero-content {
+        padding: 0 !important;
+    }
+
+    .hero h1 {
+        font-size: clamp(85px, 10vw, 108px) !important;
+        line-height: 0.95 !important;
+        margin: 0 !important;
+    }
+
+    /* Календарь */
+
+    .calendar-section {
+        width: 100%;
+        max-width: 100% !important;
+        padding: 5px 18px 0 !important;
+    }
+
+    .section-heading {
+        margin-top: 0 !important;
+    }
+
+    .calendar-grid {
+        gap: 5px;
+        margin-top: 8px !important;
+    }
+
+    /* Дни недели */
+
+    .weekday {
+        padding: 8px 2px !important;
+        font-size: 18px !important;
+    }
+
+    /* Ячейки */
+
+    .day-card,
+    .empty-day {
+        height: 54px !important;
+        min-height: 54px !important;
+    }
+
+    .day-card .day-number {
+        font-size: 31px !important;
+    }
+
+    .day-card::before,
+    .day-card::after {
+        font-size: 12px;
+    }
+
+    .empty-day::before {
+        font-size: 34px;
+    }
+
+    /* Праздничная надпись */
+
+    .magic-motto {
+        margin: 9px auto 10px !important;
+        padding: 7px 10px !important;
+    }
+
+    .magic-motto p {
+        font-size: 16px !important;
+    }
+
+    .magic-motto span {
+        font-size: 19px;
+    }
+
+    /* Музыка */
+
+    footer {
+        padding: 5px 10px 10px !important;
+    }
+
+    .music-button {
+        padding: 10px 22px;
+        font-size: 15px;
+    }
+
+    .volume-control {
+        margin: 8px auto;
+    }
+}
+
+/* =====================================
+   ПЛАНШЕТ — ФИНАЛЬНАЯ КОМПОНОВКА
+===================================== */
+
+@media (min-width: 651px) and (max-width: 1200px)
+       and (max-height: 850px) {
+
+    /* Немного уменьшаем высоту календаря */
+
+    .calendar-grid {
+        gap: 4px !important;
+        margin-top: 6px !important;
+    }
+
+    .weekday {
+        padding: 6px 2px !important;
+    }
+
+    .day-card,
+    .empty-day {
+        height: 49px !important;
+        min-height: 49px !important;
+    }
+
+    .day-card .day-number {
+        font-size: 29px !important;
+    }
+
+    /* Подвал */
+
+    footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        column-gap: 20px;
+        row-gap: 5px;
+        padding: 3px 10px 8px !important;
+    }
+
+    /* Девиз — отдельная строка */
+
+    .magic-motto {
+        flex: 0 0 100%;
+        width: 100%;
+        margin: 5px auto !important;
+        padding: 5px 8px !important;
+    }
+
+    .magic-motto p {
+        font-size: 15px !important;
+    }
+
+    /* Кнопка музыки */
+
+    .music-button {
+        margin: 0;
+        padding: 9px 18px;
+        font-size: 14px;
+    }
+
+    /* Громкость рядом с кнопкой */
+
+    .volume-control {
+        margin: 0 !important;
+        gap: 7px;
+    }
+
+    .volume-control input {
+        width: 115px;
+    }
+}
+
+/* =====================================
+   МУЗЫКАЛЬНАЯ ПАНЕЛЬ В ПРАВОМ ВЕРХНЕМ УГЛУ
+   Планшет — альбомная ориентация
+===================================== */
+
+@media (min-width: 651px) and (max-width: 1200px)
+       and (max-height: 850px) {
+
+    /* Убираем музыкальные элементы из обычного потока */
+
+    
+/* Музыкальная панель — вертикальное расположение */
+
+#musicButton {
+    position: fixed !important;
+    top: 12px;
+    right: 24px;
+    z-index: 50;
+    margin: 0;
+    padding: 9px 16px;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.volume-control {
+    position: fixed !important;
+    top: 57px;
+    right: 28px;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 0 !important;
+    padding: 0;
+}
+
+.volume-control input {
+    width: 105px;
+}
+
+
+    .volume-control input {
+        width: 105px;
+    }
+
+    /* Девиз остаётся под календарём */
+
+    footer {
+        display: block !important;
+        padding: 0 10px 8px !important;
+    }
+
+    .magic-motto {
+        width: 85%;
+        margin: 8px auto !important;
+    }
+}
+
+
+/* =====================================
+   УЗКИЙ КАЛЕНДАРЬ ДЛЯ ПЛАНШЕТА
+===================================== */
+
+@media (min-width: 651px) and (max-width: 1200px)
+       and (max-height: 850px) {
+
+    .calendar-section {
+        max-width: 920px !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+
+    .calendar-grid {
+        width: 100%;
+        max-width: 900px;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        gap: 4px !important;
+    }
+
+    .day-card,
+    .empty-day,
+    .weekday {
+        min-width: 0;
+    }
+}
+
+/* Кнопка закрытия на уровне первой строки пожелания */
+
+@media (min-width: 651px) {
+
+    #dayModal #closeModal {
+        position: absolute !important;
+        top: 55px !important;
+        right: 12px !important;
+        z-index: 30 !important;
+    }
+
+}
+
+/* Выравниваем первую строку пожелания с крестиком */
+
+#dayModal #closeModal {
+    top: 8px !important;
+    right: 8px !important;
+    width: 34px !important;
+    height: 34px !important;
+    font-size: 23px !important;
+}
+
+
+/* Положение и интервалы текста открытки */
+
+#dayModal #modalWish {
+    margin-top: -12px !important;
+    margin-bottom: 14px !important;
+    padding-top: 0 !important;
+    line-height: 1.05 !important;
+}
+
+/* =====================================
+   МУЗЫКАЛЬНАЯ ПАНЕЛЬ — КОМПЬЮТЕР
+===================================== */
+
+@media (min-width: 1201px) {
+
+    #musicButton {
+        position: fixed !important;
+        top: 20px;
+        right: 35px;
+        z-index: 50;
+        margin: 0 !important;
+        padding: 10px 20px;
+        font-size: 15px;
+        white-space: nowrap;
+    }
+
+    .volume-control {
+        position: fixed !important;
+        top: 67px;
+        right: 39px;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        margin: 0 !important;
+        padding: 0;
+    }
+
+    .volume-control input {
+        width: 115px;
+    }
+}
+
+/* =====================================
+   КОМПЬЮТЕР — РАСПОЛОЖЕНИЕ И ШИРИНА
+===================================== */
+
+@media (min-width: 1201px) {
+
+    /* Опускаем заголовок */
+
+    .hero {
+        padding-top: 55px !important;
+        padding-bottom: 20px !important;
+    }
+
+    .hero h1 {
+        margin-top: 10px !important;
+    }
+
+    /* Расширяем календарь и опускаем его */
+
+    .calendar-section {
+        width: 100%;
+        max-width: 1320px !important;
+        margin: 15px auto 0 !important;
+        padding: 10px 25px 35px !important;
+    }
+
+    /* Расширяем ячейки по горизонтали */
+
+    .calendar-grid {
+        width: 100%;
+        gap: 8px !important;
+    }
+
+    .day-card,
+    .weekday,
+    .empty-day {
+        width: 100%;
+    }
+}
+
+
+/* Заголовок — полностью золотой, без обрезания */
+
+@media (min-width: 1201px) {
+    .hero h1 {
+        color: #f5d58a !important;
+        line-height: 1.0 !important;
+        padding-top: 30px !important;
+        overflow: visible !important;
+        text-shadow:
+            0 0 5px rgba(255, 220, 130, 0.65),
+            0 0 15px rgba(255, 190, 70, 0.35),
+            0 4px 20px rgba(0, 0, 0, 0.5) !important;
+    }
+}
+
+/* Пожелания 9 и 16 декабря — свободное место у крестика */
+
+#dayModal.long-wish #modalWish {
+    padding-top: 12px !important;
+    padding-right: 38px !important;
+    line-height: 1.05 !important;
+    box-sizing: border-box;
+}
+/* =====================================
+   ОБЩАЯ ОБЛАСТЬ ДИЗАЙНА
+   Подготовка к автоматическому масштабированию
+===================================== */
+
+/* =====================================
+   АВТОМАТИЧЕСКОЕ МАСШТАБИРОВАНИЕ
+   Эталон: 1920 × 1080
+===================================== */
+
+@media (min-width: 1201px) {
+
+    html,
+    body {
+        overflow: hidden !important;
+    }
+}
+   /* =====================================
+   КОМПЬЮТЕР — АВТОМАСШТАБИРОВАНИЕ
+===================================== */
+
+@media (min-width: 1201px) {
+
+    html,
+    body {
+        overflow: hidden !important;
+    }
+
+    .page-design {
+        position: fixed !important;
+        width: 1920px !important;
+        height: 1080px !important;
+        min-height: 1080px !important;
+
+        top: 50% !important;
+        left: 50% !important;
+        margin: 0 !important;
+
+        transform:
+            translate(-50%, -50%)
+            scale(var(--page-scale, 1)) !important;
+
+        transform-origin: center center !important;
+    }
+}
+
+/* =====================================
+   ПЛАНШЕТЫ И ТЕЛЕФОНЫ
+===================================== */
+
+@media (max-width: 1200px) {
+
+    html,
+    body {
+        width: 100% !important;
+        min-height: 100% !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+    }
+
+    .page-design {
+        position: relative !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 100vh !important;
+
+        top: auto !important;
+        left: auto !important;
+        margin: 0 !important;
+
+        transform: none !important;
+    }
+}
+
+/* =====================================
+   ПЛАНШЕТЫ — ОБЩИЕ НАСТРОЙКИ
+===================================== */
+
+@media (min-width: 651px) and (max-width: 1200px) {
+
+    html,
+    body {
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .page-design {
+        width: 100%;
+        min-height: 100vh;
+    }
+
+}
+/* ПРАЗДНИЧНЫЙ ЗАГОЛОВОК НА ПЛАНШЕТАХ */
+
+@media (min-width: 651px) and (max-width: 1200px) {
+
+    .hero h1 {
+        font-family: 'Great Vibes', cursive !important;
+        font-weight: 400 !important;
+        font-style: normal !important;
+        font-size: clamp(60px, 10vw, 100px) !important;
+        line-height: 1.05 !important;
+    }
+
+}
+
+/* =====================================
+   ФОН ДЛЯ ПЛАНШЕТОВ И ТЕЛЕФОНОВ
+===================================== */
+
+
+/* =====================================
+   ВЕРТИКАЛЬНЫЙ ФОН ДЛЯ ТЕЛЕФОНОВ
+===================================== */
+
+@media (max-width: 650px) {
+    html,
+    body {
+        background-color: #0b3021 !important;
+        background-image:
+            linear-gradient(
+                rgba(4, 25, 18, 0.08),
+                rgba(4, 25, 18, 0.18)
+            ),
+            url("images/christmas-room-mobile.png") !important;
+
+        background-size: 100% 100% !important;
+        background-position: center top !important;
+        background-repeat: no-repeat !important;
+        background-attachment: scroll !important;
+    }
+}
+
+
+/* =====================================
+   КОМПАКТНЫЙ КАЛЕНДАРЬ НА ТЕЛЕФОНАХ
+===================================== */
+
+@media (max-width: 650px) {
+
+    .calendar-section {
+        width: 80% !important;
+        max-width: 290px !important;
+        margin: 35px auto 0 !important;
+        padding: 5px 0 !important;
+    }
+
+    .calendar-grid {
+        width: 100% !important;
+        gap: 3px !important;
+    }
+
+    .day-card,
+    .weekday,
+    .empty-day {
+        min-width: 0 !important;
+        width: 100% !important;
+    }
+
+    .day-card {
+        aspect-ratio: 1 / 0.9 !important;
+    }
+}
+
+
+/* УМЕНЬШЕНИЕ ТЕКСТА В КАЛЕНДАРЕ НА ТЕЛЕФОНАХ */
+
+@media (max-width: 650px) {
+
+    .day-card {
+        font-size: 21px !important;
+    }
+
+    .weekday {
+        font-size: 11px !important;
+    }
+}
+
+/* ФИНАЛЬНЫЕ РАЗМЕРЫ ТЕКСТА НА ТЕЛЕФОНЕ */
+
+@media screen and (max-width: 650px) {
+
+    .day-card .day-number {
+        font-size: 17px !important;
+        line-height: 1 !important;
+    }
+
+    .weekday {
+        font-size: 10px !important;
+        padding: 4px 0 !important;
+        letter-spacing: 0 !important;
+    }
+
+    .day-card::before,
+    .day-card::after {
+        font-size: 7px !important;
+    }
+}
+
+/* ФИНАЛЬНЫЕ РАЗМЕРЫ ТЕКСТА НА ТЕЛЕФОНЕ */
+
+@media screen and (max-width: 650px) {
+
+    .day-card .day-number {
+        font-size: 17px !important;
+        line-height: 1 !important;
+    }
+
+    .weekday {
+        font-size: 10px !important;
+        padding: 4px 0 !important;
+        letter-spacing: 0 !important;
+    }
+
+    .day-card::before,
+    .day-card::after {
+        font-size: 7px !important;
+    }
+}
+
+/* УМЕНЬШАЕМ ВЫСОТУ ЯЧЕЕК НА ТЕЛЕФОНАХ */
+
+@media screen and (max-width: 650px) {
+
+    .day-card,
+    .empty-day {
+        height: 38px !important;
+        min-height: 38px !important;
+        aspect-ratio: auto !important;
+    }
+
+    .day-card {
+        padding: 0 !important;
+    }
+}
